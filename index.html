@@ -369,15 +369,27 @@ footer nav{display:flex;gap:28px;flex-wrap:wrap}
   .dock .btn{width:100%;min-height:56px}
   footer{padding-bottom:120px}
 }
+
+/* 預約表單（送進活動報名即時通知） */
+dialog.book{border:0;padding:0;background:transparent;max-width:min(560px,calc(100vw - 32px));width:100%}
+dialog.book::backdrop{background:rgba(15,26,45,.7)}
+.book-box{background:var(--white);padding:clamp(24px,5vw,40px);border-top:4px solid var(--gold-lt);position:relative}
+.book-box h2{font-size:var(--fs-h3);margin-bottom:6px}
+.book-box p.lead{color:var(--ink-2);font-size:var(--fs-min);margin-bottom:20px}
+.book-box label{display:block;font-size:var(--fs-min);font-weight:500;color:var(--navy);margin-top:14px}
+.book-box input,.book-box textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:var(--fs-min);border-radius:var(--r)}
+.book-box input:focus-visible,.book-box textarea:focus-visible,.book-x:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.book-box button[type=submit]{margin-top:22px;width:100%;border:0;cursor:pointer;font:inherit;font-size:var(--fs-min);font-weight:700}
+.book-x{position:absolute;top:8px;right:8px;width:48px;height:48px;border:0;background:transparent;font-size:30px;line-height:1;color:var(--navy);cursor:pointer}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="大樹教育 首頁">
+    <a class="brand" href="#top" aria-label="Vincent 首頁">
       <svg viewBox="0 0 34 34" fill="none" stroke="#D4B47A" stroke-width="1.3" aria-hidden="true"><circle cx="17" cy="13" r="9"/><path d="M17 22v10M17 26l-5-4M17 24l5-4M11 32h12"/></svg>
-      <b>大樹教育</b><span>Vincent</span>
+      <b>Vincent</b>
     </a>
     <nav aria-label="頁面導覽">
       <a href="#roadmap">12 週路線</a>
@@ -386,7 +398,7 @@ footer nav{display:flex;gap:28px;flex-wrap:wrap}
       <a href="#plans">方案</a>
       <a href="#faq">常見問題</a>
     </nav>
-    <a class="btn btn-gold" href="#">預約免費諮詢</a>
+    <a class="btn btn-gold" href="#book" data-book="預約免費諮詢">預約免費諮詢</a>
   </div>
 </header>
 
@@ -400,7 +412,7 @@ footer nav{display:flex;gap:28px;flex-wrap:wrap}
       <h1 id="hero-title">讓你的專業，<br>賣到它<em>應得的價格</em></h1>
       <p class="sub">從找到利基市場、設計高價服務，到線上研討會、銷售通話與銷售漏斗——講師 Vincent 用 12 週，陪你把專業變成一套穩定成交的高價事業。</p>
       <div class="actions">
-        <a class="btn btn-gold" href="#">預約免費諮詢
+        <a class="btn btn-gold" href="#book" data-book="預約免費諮詢">預約免費諮詢
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
         </a>
         <a class="btn btn-ghost-lt" href="#roadmap">看 12 週路線圖</a>
@@ -519,7 +531,7 @@ footer nav{display:flex;gap:28px;flex-wrap:wrap}
     </div>
     <div class="road-foot">
       <p>不是看完就結束——每一週都有工作表與作業，讓你邊學邊把事業蓋起來。</p>
-      <a class="btn btn-gold" href="#">預約免費諮詢
+      <a class="btn btn-gold" href="#book" data-book="預約免費諮詢">預約免費諮詢
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
       </a>
     </div>
@@ -574,7 +586,7 @@ footer nav{display:flex;gap:28px;flex-wrap:wrap}
       <article class="plan">
         <h3>自學版</h3>
         <p class="for">適合自律、想依自己步調完成的你。</p>
-        <div class="price"><span class="cur">NT$</span><span class="amt">——</span><span class="tbd">價格待定</span></div>
+        <div class="price"><span class="cur">NT$</span><span class="amt">180,000</span></div>
         <ul>
           <li>64 支教學影片（約 27 小時）</li>
           <li>40 份工作表</li>
@@ -584,13 +596,13 @@ footer nav{display:flex;gap:28px;flex-wrap:wrap}
           <li class="off">同梯學員社群</li>
           <li class="off">結業證書</li>
         </ul>
-        <a class="btn btn-ghost" href="#">購買自學版</a>
+        <a class="btn btn-ghost" href="https://www.bymyway.com/cart/?add-to-cart=27543">購買自學版</a>
       </article>
       <article class="plan featured">
         <span class="badge">推薦</span>
         <h3>陪跑版</h3>
         <p class="for">想在 12 週內真正把高價事業做出來的你。</p>
-        <div class="price"><span class="cur">NT$</span><span class="amt">——</span><span class="tbd">價格待定</span></div>
+        <div class="price"><span class="cur">NT$</span><span class="amt">360,000</span></div>
         <ul>
           <li>64 支教學影片（約 27 小時）</li>
           <li>40 份工作表</li>
@@ -600,10 +612,10 @@ footer nav{display:flex;gap:28px;flex-wrap:wrap}
           <li>同梯學員社群</li>
           <li>結業證書</li>
         </ul>
-        <a class="btn btn-gold" href="#">申請陪跑版</a>
+        <a class="btn btn-gold" href="#book" data-book="申請陪跑版">申請陪跑版</a>
       </article>
     </div>
-    <p class="fine">不確定哪個方案適合？先<a href="#">預約 30 分鐘免費諮詢</a>，我們一起判斷。</p>
+    <p class="fine">不確定哪個方案適合？先<a href="#book" data-book="預約免費諮詢">預約 30 分鐘免費諮詢</a>，我們一起判斷。</p>
   </div>
 </section>
 
@@ -632,7 +644,7 @@ footer nav{display:flex;gap:28px;flex-wrap:wrap}
     <span class="eyebrow">下一步</span>
     <h2 id="final-title">你的專業已經準備好了，<br>現在讓它<em>賣到應得的價格</em></h2>
     <p>先花 30 分鐘聊聊你的事業。合適，我們一起走 12 週；不合適，你也會帶走清楚的方向。</p>
-    <a class="btn btn-gold" href="#">填寫申請表，預約 30 分鐘諮詢
+    <a class="btn btn-gold" href="#book" data-book="預約免費諮詢">填寫申請表，預約 30 分鐘諮詢
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
     </a>
     <div class="steps">
@@ -650,7 +662,35 @@ footer nav{display:flex;gap:28px;flex-wrap:wrap}
   </div>
 </footer>
 
-<div class="dock"><a class="btn btn-gold" href="#">預約免費諮詢</a></div>
+<div class="dock"><a class="btn btn-gold" href="#book" data-book="預約免費諮詢">預約免費諮詢</a></div>
 
+
+<dialog class="book" id="book" aria-labelledby="book-title">
+  <div class="book-box">
+    <button type="button" class="book-x" aria-label="關閉">×</button>
+    <h2 id="book-title">預約免費諮詢</h2>
+    <p class="lead">留下聯絡方式，30 分鐘一對一，先確認這套方法適不適合你。</p>
+    <form data-works-form="hing-sales" data-success="謝謝你，我們收到了，會盡快與你聯絡安排諮詢時間。">
+      <input type="hidden" name="item" id="book-item" value="預約免費諮詢">
+      <label for="bk-name">姓名<input id="bk-name" name="name" autocomplete="name" required></label>
+      <label for="bk-phone">電話或 Email<input id="bk-phone" name="phone" autocomplete="tel" placeholder="擇一填寫即可" required></label>
+      <label for="bk-msg">想先讓我們知道的事（選填）<textarea id="bk-msg" name="message" rows="3"></textarea></label>
+      <button type="submit" class="btn btn-gold">送出</button>
+    </form>
+  </div>
+</dialog>
+<script src="/static/works-form.js" defer></script>
+<script>
+(function(){
+  var d=document.getElementById('book'); if(!d||!d.showModal) return;
+  var item=document.getElementById('book-item'), title=document.getElementById('book-title');
+  function open(label){ item.value=label; title.textContent=label; d.showModal(); }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-book]');
+    if(a){ e.preventDefault(); open(a.getAttribute('data-book')); return; }
+    if(e.target.closest('.book-x')||e.target===d) d.close();
+  });
+})();
+</script>
 </body>
 </html>
